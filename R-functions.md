@@ -40,6 +40,7 @@
             -   [Rain-clouds plots](#rain-clouds-plots)
         -   [Add a line that connects the means in rain-clouds
             plots](#add-a-line-that-connects-the-means-in-rain-clouds-plots)
+        -   [Combine two plots](#combine-two-plots)
             -   [Spaghetti plot](#spaghetti-plot)
             -   [Spaghetti plot with
                 quadratic](#spaghetti-plot-with-quadratic)
@@ -128,16 +129,16 @@ df
 ```
 
     ##    participants performance
-    ## 1             1  0.69696970
-    ## 2             2  0.38383838
-    ## 3             3  0.62626263
-    ## 4             4  0.05050505
-    ## 5             5  0.26262626
-    ## 6             6  0.29292929
-    ## 7             7  0.86868687
-    ## 8             8  0.80808081
-    ## 9             9  0.90909091
-    ## 10           10  0.98989899
+    ## 1             1   0.9494949
+    ## 2             2   0.9292929
+    ## 3             3   0.2424242
+    ## 4             4   0.4242424
+    ## 5             5   0.7777778
+    ## 6             6   0.7070707
+    ## 7             7   0.9595960
+    ## 8             8   0.2121212
+    ## 9             9   0.2525253
+    ## 10           10   0.5656566
 
 ``` r
 # Participants that we want to exclude
@@ -150,13 +151,13 @@ df
 ```
 
     ##    participants performance
-    ## 2             2  0.38383838
-    ## 4             4  0.05050505
-    ## 6             6  0.29292929
-    ## 7             7  0.86868687
-    ## 8             8  0.80808081
-    ## 9             9  0.90909091
-    ## 10           10  0.98989899
+    ## 2             2   0.9292929
+    ## 4             4   0.4242424
+    ## 6             6   0.7070707
+    ## 7             7   0.9595960
+    ## 8             8   0.2121212
+    ## 9             9   0.2525253
+    ## 10           10   0.5656566
 
 ``` r
 # we could also use dplyr
@@ -247,11 +248,6 @@ This example is based on the BOSS dataset
 ``` r
 # we need the readxl package to read the excel file with the object info
 library(readxl)
-```
-
-    ## Warning: package 'readxl' was built under R version 4.4.3
-
-``` r
 # and dplyr for intabulating
 library(dplyr)
 
@@ -404,27 +400,27 @@ print(wide_data)
 ```
 
     ##    participant 1_measurement1 1_measurement2 1_measurement3 2_measurement1
-    ## 1            1     0.28352387     -0.0894972     -0.1380867     -0.6230732
-    ## 2            2     0.93473095     -0.3504418      1.1514078      0.9238881
-    ## 3            3    -0.68519791      0.5793657     -2.3157975     -2.2195389
-    ## 4            4    -0.06091962      0.7073143      0.8979930     -1.4070143
-    ## 5            5     2.63851438     -0.3333422      2.3640442      0.3691003
-    ## 6            6    -0.47086574      1.3471321     -0.4317312      0.3037831
-    ## 7            7     1.43197829      0.9955931      1.4682282      0.1394636
-    ## 8            8    -0.50697117     -1.0439044     -0.4638288     -0.8898139
-    ## 9            9    -0.68726793     -0.5601780     -1.9137684     -0.7236043
-    ## 10          10     0.75019679     -2.0040950     -2.0906997     -0.6960868
+    ## 1            1    -0.03562197      1.7504338     0.13874246     2.02228579
+    ## 2            2     0.15205044     -0.7308504    -2.38522956    -1.43741621
+    ## 3            3     0.68556592     -0.6273226    -0.98526673     0.29368680
+    ## 4            4     1.98903114     -0.4602463     0.39798301    -0.84422466
+    ## 5            5     0.76051222     -0.4116897     0.37289375     0.13046384
+    ## 6            6     1.23876193     -0.1792799     1.38936094    -1.44480018
+    ## 7            7     0.90487833      0.3042204     1.06587771    -1.73301022
+    ## 8            8    -0.60716139      1.7329478    -0.80893780     1.08427657
+    ## 9            9     1.20318527      1.0670033    -1.76493946    -0.51080351
+    ## 10          10     1.20755321     -0.3172986    -0.08740212     0.03106419
     ##    2_measurement2 2_measurement3 3_measurement1 3_measurement2 3_measurement3
-    ## 1     -0.70055912   -0.103371435      0.2627477     1.48282582     0.43020131
-    ## 2     -0.07144706   -0.376918782      0.4897831    -2.00564481    -1.65061942
-    ## 3     -1.87383595   -2.593887646     -0.2942647    -1.28466525    -0.20613762
-    ## 4     -0.10602527   -0.067987756     -0.6131307    -0.17578847     0.68173317
-    ## 5      1.73944563   -1.309166520      1.3197837    -0.07829844     0.62775256
-    ## 6      1.26441378    1.503947531     -1.4055403     0.28114224     0.33448626
-    ## 7      0.86329607   -0.340630226      0.2218441    -0.53241064     1.28376561
-    ## 8      0.68377656    0.520798702     -2.1381791     1.63366930     0.83304242
-    ## 9     -1.69347823    0.304035491      1.1021748    -0.26821552    -0.08340251
-    ## 10    -0.77276851    0.008407693     -0.7661905    -1.62528216    -0.01063623
+    ## 1      1.84173086     -0.3103096     0.83978475    -1.32978969    -0.77659275
+    ## 2      0.19923288      1.3039273    -1.25149749     0.32756102    -0.95306601
+    ## 3      1.25410085     -0.1895152    -0.25341013     0.31702673    -0.16091036
+    ## 4     -0.55414045      0.5236012     0.16971800    -0.29829002    -0.41127030
+    ## 5      0.02935069     -0.7306641    -0.95640592    -0.11922360     1.57806916
+    ## 6     -0.11719454     -1.6908820     0.05603066    -0.07952038    -0.82527838
+    ## 7     -0.25321651     -0.2276257    -0.42586451     0.91016411    -0.05750858
+    ## 8      0.62715549      0.6408277    -0.85901481     1.34416850     1.49527991
+    ## 9      0.77200284      0.6780642    -0.37996199    -1.31578438    -0.69258841
+    ## 10    -0.23328090     -0.9354521    -0.33742681    -1.40231550     0.87975479
 
 ## Looping
 
@@ -835,10 +831,6 @@ ggplot(all_data_et %>%
     ## override using the `.groups` argument.
     ## No summary function supplied, defaulting to `mean_se()`
     ## No summary function supplied, defaulting to `mean_se()`
-    ## No summary function supplied, defaulting to `mean_se()`
-    ## No summary function supplied, defaulting to `mean_se()`
-    ## No summary function supplied, defaulting to `mean_se()`
-    ## No summary function supplied, defaulting to `mean_se()`
 
 ![](R-functions_files/figure-markdown_github/unnamed-chunk-12-1.png)
 
@@ -905,6 +897,68 @@ rain_clouds_line
 
 ![](R-functions_files/figure-markdown_github/unnamed-chunk-14-1.png)
 
+### Combine two plots
+
+``` r
+library(ggpubr)
+```
+
+    ## 
+    ## Attaching package: 'ggpubr'
+
+    ## The following object is masked from 'package:cowplot':
+    ## 
+    ##     get_legend
+
+    ## The following object is masked from 'package:plyr':
+    ## 
+    ##     mutate
+
+``` r
+# Assign one plot to a value
+p1<-ggplot(all_data_et %>%
+         group_by(participant,age_group, type)%>%
+         dplyr::summarise(fixation_error=mean(fixation_error, na.rm=T)), 
+       aes(x = type, y = fixation_error, colour = type ))+
+  # Add some points, which correspond to the participants
+  geom_point(alpha = 0.10, colour = "black" )+
+  # add a line that connect those points by participant
+  geom_line( aes(type, fixation_error,group = participant),
+             size=1, alpha=0.1, stat="summary" , colour = 'black')+
+  # add a summary line (mean)
+  geom_point(stat="summary", size = 5, data = dat_summary_fix_error)+
+  xlab("")+
+  # add the within-participant confidence intervals
+  geom_errorbar(aes( y = fixation_error, ymin = fixation_error - ci, 
+                     ymax = fixation_error + ci),
+                width = 0.40,size = 1.5, data=dat_summary_fix_error)+
+  # divide the plot as a function of age group
+  facet_wrap(.~age_group)+
+  theme_classic()+
+  custom_param()+
+  # delete the x axis text and ticks, as we have the legend
+  theme(axis.text.x = element_blank(), 
+        axis.ticks.x = element_blank())
+```
+
+    ## `summarise()` has grouped output by 'participant', 'age_group'. You can
+    ## override using the `.groups` argument.
+
+``` r
+# Combine it with the last plot
+ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bottom",  labels = c("A", "B"), 
+                  font.label = list(size = 24, face = "bold"), 
+                   label.x = 0.02, label.y = 0.98) # position of tags in each panel (0–1))
+```
+
+    ## No summary function supplied, defaulting to `mean_se()`
+
+    ## No summary function supplied, defaulting to `mean_se()`
+    ## No summary function supplied, defaulting to `mean_se()`
+    ## No summary function supplied, defaulting to `mean_se()`
+
+![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
+
 #### Spaghetti plot
 
 ``` r
@@ -932,7 +986,7 @@ rain_clouds_line
     ## Removed 212 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
 
 #### Spaghetti plot with quadratic
 
@@ -961,7 +1015,7 @@ ggplot(all_data_et, aes( x=PE, y=conf_resp.keys))+
     ## Warning: Removed 930 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
 
 #### Density plots
 
@@ -989,33 +1043,19 @@ density_plot<-Plot_loc+
 density_plot
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
 
 ### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
 
 ``` r
 library(ggpubr)
-```
-
-    ## 
-    ## Attaching package: 'ggpubr'
-
-    ## The following object is masked from 'package:cowplot':
-    ## 
-    ##     get_legend
-
-    ## The following object is masked from 'package:plyr':
-    ## 
-    ##     mutate
-
-``` r
 ggarrange(rain_clouds, density_plot, 
           labels = c("A)", "B)"),
           ncol = 1, nrow = 2, 
           font.label = list(size = 15, face = "bold"))
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-19-1.png)
 
 ### System Administration Tasks
 
@@ -1327,16 +1367,16 @@ summary(reg)
     ## 
     ## Residuals:
     ##      Min       1Q   Median       3Q      Max 
-    ## -2.12865 -0.56419 -0.06904  0.61054  2.74937 
+    ## -1.77445 -0.69184 -0.00163  0.81119  1.95557 
     ## 
     ## Coefficients:
     ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept)  -0.09368    0.19865  -0.472    0.641
-    ## measurement2  0.05151    0.18065   0.285    0.778
+    ## (Intercept)   0.05120    0.18632   0.275    0.785
+    ## measurement2  0.03856    0.21011   0.184    0.856
     ## 
-    ## Residual standard error: 1.08 on 28 degrees of freedom
-    ## Multiple R-squared:  0.002896,   Adjusted R-squared:  -0.03272 
-    ## F-statistic: 0.08132 on 1 and 28 DF,  p-value: 0.7776
+    ## Residual standard error: 1.009 on 28 degrees of freedom
+    ## Multiple R-squared:  0.001202,   Adjusted R-squared:  -0.03447 
+    ## F-statistic: 0.03368 on 1 and 28 DF,  p-value: 0.8557
 
 ``` r
 # now run 5000 bootstrap
@@ -1354,5 +1394,5 @@ funcoef
     ## 
     ## Intervals : 
     ## Level       BCa          
-    ## 95%   (-0.3,  0.4 )  
+    ## 95%   (-0.2990,  0.5287 )  
     ## Calculations and Intervals on Original Scale

@@ -607,6 +607,42 @@ rain_clouds_line
 
 ```
 
+### Combine two plots
+```{r}
+library(ggpubr)
+
+# Assign one plot to a value
+p1<-ggplot(all_data_et %>%
+         group_by(participant,age_group, type)%>%
+         dplyr::summarise(fixation_error=mean(fixation_error, na.rm=T)), 
+       aes(x = type, y = fixation_error, colour = type ))+
+  # Add some points, which correspond to the participants
+  geom_point(alpha = 0.10, colour = "black" )+
+  # add a line that connect those points by participant
+  geom_line( aes(type, fixation_error,group = participant),
+             size=1, alpha=0.1, stat="summary" , colour = 'black')+
+  # add a summary line (mean)
+  geom_point(stat="summary", size = 5, data = dat_summary_fix_error)+
+  xlab("")+
+  # add the within-participant confidence intervals
+  geom_errorbar(aes( y = fixation_error, ymin = fixation_error - ci, 
+                     ymax = fixation_error + ci),
+                width = 0.40,size = 1.5, data=dat_summary_fix_error)+
+  # divide the plot as a function of age group
+  facet_wrap(.~age_group)+
+  theme_classic()+
+  custom_param()+
+  # delete the x axis text and ticks, as we have the legend
+  theme(axis.text.x = element_blank(), 
+        axis.ticks.x = element_blank())
+
+# Combine it with the last plot
+ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bottom",  labels = c("A", "B"), 
+                  font.label = list(size = 24, face = "bold"), 
+                   label.x = 0.02, label.y = 0.98) # position of tags in each panel (0–1))
+```
+
+
 #### Spaghetti plot
 
 ```{r}
