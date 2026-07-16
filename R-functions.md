@@ -38,16 +38,16 @@
                 lines by
                 condition](#plot-within-particiants-error-bars-plus-individual-lines-by-condition)
             -   [Rain-clouds plots](#rain-clouds-plots)
-        -   [Add a line that connects the means in rain-clouds
-            plots](#add-a-line-that-connects-the-means-in-rain-clouds-plots)
-        -   [Combine two plots](#combine-two-plots)
+            -   [Add a line that connects the means in rain-clouds
+                plots](#add-a-line-that-connects-the-means-in-rain-clouds-plots)
+            -   [Combine two plots](#combine-two-plots)
             -   [Spaghetti plot](#spaghetti-plot)
             -   [Spaghetti plot with
                 quadratic](#spaghetti-plot-with-quadratic)
             -   [Density plots](#density-plots)
-        -   [Combine two plots in one (note that the size of the
-            components need to be adjusted prior to
-            arranging)](#combine-two-plots-in-one-note-that-the-size-of-the-components-need-to-be-adjusted-prior-to-arranging)
+            -   [Combine two plots in one (note that the size of the
+                components need to be adjusted prior to
+                arranging)](#combine-two-plots-in-one-note-that-the-size-of-the-components-need-to-be-adjusted-prior-to-arranging)
         -   [System Administration Tasks](#system-administration-tasks)
             -   [Creating, deleting, copying files and
                 directories](#creating-deleting-copying-files-and-directories)
@@ -61,6 +61,9 @@
             -   [Sumamry SE within with non-normative
                 means](#sumamry-se-within-with-non-normative-means)
             -   [bootstrapping regression](#bootstrapping-regression)
+        -   [Tables](#tables)
+            -   [Create a apa-style table ready for word
+                documents](#create-a-apa-style-table-ready-for-word-documents)
 
 # R functions
 
@@ -129,16 +132,16 @@ df
 ```
 
     ##    participants performance
-    ## 1             1   0.9494949
-    ## 2             2   0.9292929
-    ## 3             3   0.2424242
-    ## 4             4   0.4242424
-    ## 5             5   0.7777778
-    ## 6             6   0.7070707
-    ## 7             7   0.9595960
-    ## 8             8   0.2121212
-    ## 9             9   0.2525253
-    ## 10           10   0.5656566
+    ## 1             1   0.4242424
+    ## 2             2   0.6565657
+    ## 3             3   0.9898990
+    ## 4             4   0.1717172
+    ## 5             5   0.6060606
+    ## 6             6   0.2626263
+    ## 7             7   0.4949495
+    ## 8             8   1.0000000
+    ## 9             9   0.8787879
+    ## 10           10   0.4545455
 
 ``` r
 # Participants that we want to exclude
@@ -151,13 +154,13 @@ df
 ```
 
     ##    participants performance
-    ## 2             2   0.9292929
-    ## 4             4   0.4242424
-    ## 6             6   0.7070707
-    ## 7             7   0.9595960
-    ## 8             8   0.2121212
-    ## 9             9   0.2525253
-    ## 10           10   0.5656566
+    ## 2             2   0.6565657
+    ## 4             4   0.1717172
+    ## 6             6   0.2626263
+    ## 7             7   0.4949495
+    ## 8             8   1.0000000
+    ## 9             9   0.8787879
+    ## 10           10   0.4545455
 
 ``` r
 # we could also use dplyr
@@ -400,27 +403,27 @@ print(wide_data)
 ```
 
     ##    participant 1_measurement1 1_measurement2 1_measurement3 2_measurement1
-    ## 1            1    -0.03562197      1.7504338     0.13874246     2.02228579
-    ## 2            2     0.15205044     -0.7308504    -2.38522956    -1.43741621
-    ## 3            3     0.68556592     -0.6273226    -0.98526673     0.29368680
-    ## 4            4     1.98903114     -0.4602463     0.39798301    -0.84422466
-    ## 5            5     0.76051222     -0.4116897     0.37289375     0.13046384
-    ## 6            6     1.23876193     -0.1792799     1.38936094    -1.44480018
-    ## 7            7     0.90487833      0.3042204     1.06587771    -1.73301022
-    ## 8            8    -0.60716139      1.7329478    -0.80893780     1.08427657
-    ## 9            9     1.20318527      1.0670033    -1.76493946    -0.51080351
-    ## 10          10     1.20755321     -0.3172986    -0.08740212     0.03106419
+    ## 1            1     -0.8372743     -1.6290268     0.03751173    -0.89664412
+    ## 2            2      0.4321985      1.5143176    -0.14945125    -1.25507979
+    ## 3            3     -2.2998465      2.1635430     2.18120629     0.25452925
+    ## 4            4      0.9342596     -0.4556033     2.61197458    -1.40712241
+    ## 5            5      0.9306108      1.0058977     0.35906655    -0.18567729
+    ## 6            6     -0.4776346      0.7513016     2.90130428     0.83770863
+    ## 7            7     -1.4178699      0.5654718    -0.70096154     0.06223921
+    ## 8            8     -1.1983135      0.0194446     0.11562431     0.50073866
+    ## 9            9     -1.1871104     -1.3710525     0.06096928    -0.72891083
+    ## 10          10      1.7702372      0.8830788     1.41583372     0.88172481
     ##    2_measurement2 2_measurement3 3_measurement1 3_measurement2 3_measurement3
-    ## 1      1.84173086     -0.3103096     0.83978475    -1.32978969    -0.77659275
-    ## 2      0.19923288      1.3039273    -1.25149749     0.32756102    -0.95306601
-    ## 3      1.25410085     -0.1895152    -0.25341013     0.31702673    -0.16091036
-    ## 4     -0.55414045      0.5236012     0.16971800    -0.29829002    -0.41127030
-    ## 5      0.02935069     -0.7306641    -0.95640592    -0.11922360     1.57806916
-    ## 6     -0.11719454     -1.6908820     0.05603066    -0.07952038    -0.82527838
-    ## 7     -0.25321651     -0.2276257    -0.42586451     0.91016411    -0.05750858
-    ## 8      0.62715549      0.6408277    -0.85901481     1.34416850     1.49527991
-    ## 9      0.77200284      0.6780642    -0.37996199    -1.31578438    -0.69258841
-    ## 10    -0.23328090     -0.9354521    -0.33742681    -1.40231550     0.87975479
+    ## 1     -0.81553470    -2.16154708     0.54947426     -1.1658415    0.409419698
+    ## 2     -1.86478134     0.27166707     1.28385625     -1.0355089   -0.603055217
+    ## 3     -0.03558441     1.38721341    -0.89434494     -0.9071990   -0.970776060
+    ## 4      0.72679306    -0.16397194    -1.17673260      0.6189684   -0.604590227
+    ## 5      1.26643551     0.07137707     0.57991461      1.5940390    0.009284788
+    ## 6      0.29972570    -0.51265559    -0.02910793     -1.0780642    2.021739256
+    ## 7      0.17575207     0.83057532    -1.22915906      1.5996837    0.515923015
+    ## 8     -0.39410700     1.31739121     0.57395300     -2.0039255   -1.237007301
+    ## 9      1.68482061    -0.88488527     0.95398130     -0.4266124    0.623007529
+    ## 10    -0.68483307    -0.91948243    -0.51022974      0.4525315    1.438541868
 
 ## Looping
 
@@ -586,27 +589,13 @@ library(dplyr)
 meanGroup<- category %>%
   group_by(modal_categ) %>%
   slice( (1:10)) %>% # take only the first 10
-  summarise(meanCateg = mean(cat_agreement),
+  dplyr::reframe(meanCateg = mean(cat_agreement),
             Dataset = unique(Dataset)) # keep the other variable
-```
 
-    ## Warning: Returning more (or less) than 1 row per `summarise()` group was deprecated in
-    ## dplyr 1.1.0.
-    ## ℹ Please use `reframe()` instead.
-    ## ℹ When switching from `summarise()` to `reframe()`, remember that `reframe()`
-    ##   always returns an ungrouped data frame and adjust accordingly.
-    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-    ## generated.
-
-    ## `summarise()` has grouped output by 'modal_categ'. You can override using the
-    ## `.groups` argument.
-
-``` r
 meanGroup
 ```
 
     ## # A tibble: 48 × 3
-    ## # Groups:   modal_categ [30]
     ##    modal_categ             meanCateg Dataset        
     ##    <chr>                       <dbl> <chr>          
     ##  1 Bird                        0.979 BOSS-2014 (v.2)
@@ -695,8 +684,7 @@ library("Rmisc") # load the library
 
     ## The following objects are masked from 'package:dplyr':
     ## 
-    ##     arrange, count, desc, failwith, id, mutate, rename, summarise,
-    ##     summarize
+    ##     arrange, count, desc, mutate, rename, summarise, summarize
 
 ``` r
 # sumamrise
@@ -788,6 +776,34 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
 ```
 
 ![](R-functions_files/figure-markdown_github/unnamed-chunk-11-1.png)
+\#### use color-blind friendly palette See
+[here](https://conceptviz.app/blog/scientific-color-palette-for-research-papers-and-posters)
+for reference
+
+``` r
+# we could use color-blind friendly, such as okabe-ito palette
+okabe_ito <- c("YA" = "#0072B2",  # blue
+               "OA" = "#D55E00", 
+               "CH" =   "#F0E442")  
+
+# now plot with those parameters
+ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction, 
+                              # this assigns the color to the group
+                              color = age_group, fill = age_group, 
+                              # this changes the line type as a funciton of group
+                              linetype = age_group, group = 1))+
+  # this adds the line
+  stat_summary(fun.y="mean",geom="line", size = 1.5)+
+  custom_param()+
+  facet_wrap(.~age_group)+
+  scale_color_manual(values = okabe_ito,
+                     labels = c(YA = "YA", OA = "OA", CH = "CH"))+
+    scale_fill_manual(values = okabe_ito,
+                     labels = c(YA = "YA", OA = "OA", CH = "CH"))+
+  theme_classic()
+```
+
+![](R-functions_files/figure-markdown_github/unnamed-chunk-12-1.png)
 
 #### Plot within-particiants error bars plus individual lines by condition
 
@@ -827,12 +843,16 @@ ggplot(all_data_et %>%
         axis.ticks.x = element_blank()) 
 ```
 
-    ## `summarise()` has grouped output by 'participant', 'age_group'. You can
-    ## override using the `.groups` argument.
+    ## `summarise()` has regrouped the output.
     ## No summary function supplied, defaulting to `mean_se()`
     ## No summary function supplied, defaulting to `mean_se()`
+    ## ℹ Summaries were computed grouped by participant, age_group, and type.
+    ## ℹ Output is grouped by participant and age_group.
+    ## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+    ## ℹ Use `summarise(.by = c(participant, age_group, type))` for per-operation
+    ##   grouping (`?dplyr::dplyr_by`) instead.
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-12-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-13-1.png)
 
 #### Rain-clouds plots
 
@@ -870,8 +890,12 @@ geom_boxplot(position = position_nudge(x = 0.1, y = 0),
   ylab("fixation error")
 ```
 
-    ## `summarise()` has grouped output by 'participant', 'age_group'. You can
-    ## override using the `.groups` argument.
+    ## `summarise()` has regrouped the output.
+    ## ℹ Summaries were computed grouped by participant, age_group, and type.
+    ## ℹ Output is grouped by participant and age_group.
+    ## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+    ## ℹ Use `summarise(.by = c(participant, age_group, type))` for per-operation
+    ##   grouping (`?dplyr::dplyr_by`) instead.
 
 ``` r
 rain_clouds
@@ -879,13 +903,13 @@ rain_clouds
 
     ## Warning: Using the `size` aesthetic with geom_polygon was deprecated in ggplot2 3.4.0.
     ## ℹ Please use the `linewidth` aesthetic instead.
-    ## This warning is displayed once every 8 hours.
+    ## This warning is displayed once per session.
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-13-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-14-1.png)
 
-### Add a line that connects the means in rain-clouds plots
+#### Add a line that connects the means in rain-clouds plots
 
 ``` r
 rain_clouds_line<-rain_clouds+
@@ -895,9 +919,9 @@ rain_clouds_line<-rain_clouds+
 rain_clouds_line
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-14-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
 
-### Combine two plots
+#### Combine two plots
 
 ``` r
 library(ggpubr)
@@ -941,8 +965,12 @@ p1<-ggplot(all_data_et %>%
         axis.ticks.x = element_blank())
 ```
 
-    ## `summarise()` has grouped output by 'participant', 'age_group'. You can
-    ## override using the `.groups` argument.
+    ## `summarise()` has regrouped the output.
+    ## ℹ Summaries were computed grouped by participant, age_group, and type.
+    ## ℹ Output is grouped by participant and age_group.
+    ## ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+    ## ℹ Use `summarise(.by = c(participant, age_group, type))` for per-operation
+    ##   grouping (`?dplyr::dplyr_by`) instead.
 
 ``` r
 # Combine it with the last plot
@@ -957,7 +985,7 @@ ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bot
     ## No summary function supplied, defaulting to `mean_se()`
     ## No summary function supplied, defaulting to `mean_se()`
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
 
 #### Spaghetti plot
 
@@ -986,7 +1014,7 @@ ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bot
     ## Removed 212 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
 
 #### Spaghetti plot with quadratic
 
@@ -1015,7 +1043,7 @@ ggplot(all_data_et, aes( x=PE, y=conf_resp.keys))+
     ## Warning: Removed 930 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
 
 #### Density plots
 
@@ -1043,9 +1071,9 @@ density_plot<-Plot_loc+
 density_plot
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-19-1.png)
 
-### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
+#### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
 
 ``` r
 library(ggpubr)
@@ -1055,7 +1083,17 @@ ggarrange(rain_clouds, density_plot,
           font.label = list(size = 15, face = "bold"))
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-19-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-20-1.png)
+
+``` r
+library(ggpubr)
+ggarrange(rain_clouds, density_plot, 
+          labels = c("A)", "B)"),
+          ncol = 1, nrow = 2, 
+          font.label = list(size = 15, face = "bold"))
+```
+
+![](R-functions_files/figure-markdown_github/unnamed-chunk-21-1.png)
 
 ### System Administration Tasks
 
@@ -1367,22 +1405,23 @@ summary(reg)
     ## 
     ## Residuals:
     ##      Min       1Q   Median       3Q      Max 
-    ## -1.77445 -0.69184 -0.00163  0.81119  1.95557 
+    ## -1.86116 -0.87178  0.07121  0.90759  2.04799 
     ## 
     ## Coefficients:
     ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept)   0.05120    0.18632   0.275    0.785
-    ## measurement2  0.03856    0.21011   0.184    0.856
+    ## (Intercept)   -0.1668     0.1854  -0.899    0.376
+    ## measurement2  -0.1257     0.1636  -0.768    0.449
     ## 
-    ## Residual standard error: 1.009 on 28 degrees of freedom
-    ## Multiple R-squared:  0.001202,   Adjusted R-squared:  -0.03447 
-    ## F-statistic: 0.03368 on 1 and 28 DF,  p-value: 0.8557
+    ## Residual standard error: 1.015 on 28 degrees of freedom
+    ## Multiple R-squared:  0.02065,    Adjusted R-squared:  -0.01433 
+    ## F-statistic: 0.5903 on 1 and 28 DF,  p-value: 0.4487
 
 ``` r
 # now run 5000 bootstrap
 bootresults <- boot(data = long_data,formula = formula, statistic = bootfunc, R = 5000)
  funcoef <- boot.ci(bootresults, index = 1, conf = .95, type = "bca")
 # print the results
+ 
 funcoef
 ```
 
@@ -1394,5 +1433,101 @@ funcoef
     ## 
     ## Intervals : 
     ## Level       BCa          
-    ## 95%   (-0.2990,  0.5287 )  
+    ## 95%   (-0.4956,  0.2228 )  
     ## Calculations and Intervals on Original Scale
+
+### Tables
+
+#### Create a apa-style table ready for word documents
+
+The following code create an html file that has to be open with MS word
+
+``` r
+library(sjPlot)
+```
+
+    ## 
+    ## Attaching package: 'sjPlot'
+
+    ## The following objects are masked from 'package:cowplot':
+    ## 
+    ##     plot_grid, save_plot
+
+    ## The following object is masked from 'package:ggplot2':
+    ## 
+    ##     set_theme
+
+``` r
+tab_model(reg, 
+          file = "regression table.html"
+)
+```
+
+<table style="border-collapse:collapse; border:none;">
+<tr>
+<th style="border-top: double; text-align:center; font-style:normal; font-weight:bold; padding:0.2cm;  text-align:left; ">
+ 
+</th>
+<th colspan="3" style="border-top: double; text-align:center; font-style:normal; font-weight:bold; padding:0.2cm; ">
+measurement1
+</th>
+</tr>
+<tr>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  text-align:left; ">
+Predictors
+</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">
+Estimates
+</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">
+CI
+</td>
+<td style=" text-align:center; border-bottom:1px solid; font-style:italic; font-weight:normal;  ">
+p
+</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">
+(Intercept)
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+-0.17
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+-0.55 – 0.21
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+0.376
+</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; ">
+measurement2
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+-0.13
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+-0.46 – 0.21
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
+0.449
+</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm; border-top:1px solid;">
+Observations
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left; border-top:1px solid;" colspan="3">
+30
+</td>
+</tr>
+<tr>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:left; padding-top:0.1cm; padding-bottom:0.1cm;">
+R<sup>2</sup> / R<sup>2</sup> adjusted
+</td>
+<td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">
+0.021 / -0.014
+</td>
+</tr>
+</table>

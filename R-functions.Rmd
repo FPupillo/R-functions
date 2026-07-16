@@ -380,7 +380,7 @@ library(dplyr)
 meanGroup<- category %>%
   group_by(modal_categ) %>%
   slice( (1:10)) %>% # take only the first 10
-  summarise(meanCateg = mean(cat_agreement),
+  dplyr::reframe(meanCateg = mean(cat_agreement),
             Dataset = unique(Dataset)) # keep the other variable
 
 meanGroup
@@ -516,6 +516,31 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
   theme_classic()
 
 ```
+#### use color-blind friendly palette
+See [here](https://conceptviz.app/blog/scientific-color-palette-for-research-papers-and-posters) for reference
+```{r warning = F}
+# we could use color-blind friendly, such as okabe-ito palette
+okabe_ito <- c("YA" = "#0072B2",  # blue
+               "OA" = "#D55E00", 
+               "CH" = 	"#F0E442")  
+
+# now plot with those parameters
+ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction, 
+                              # this assigns the color to the group
+                              color = age_group, fill = age_group, 
+                              # this changes the line type as a funciton of group
+                              linetype = age_group, group = 1))+
+  # this adds the line
+  stat_summary(fun.y="mean",geom="line", size = 1.5)+
+  custom_param()+
+  facet_wrap(.~age_group)+
+  scale_color_manual(values = okabe_ito,
+                     labels = c(YA = "YA", OA = "OA", CH = "CH"))+
+    scale_fill_manual(values = okabe_ito,
+                     labels = c(YA = "YA", OA = "OA", CH = "CH"))+
+  theme_classic()
+```
+
 
 #### Plot within-particiants error bars plus individual lines by condition
 
@@ -595,7 +620,7 @@ geom_boxplot(position = position_nudge(x = 0.1, y = 0),
 rain_clouds
 ```
 
-### Add a line that connects the means in rain-clouds plots
+#### Add a line that connects the means in rain-clouds plots
 
 ```{R}
 
@@ -607,7 +632,7 @@ rain_clouds_line
 
 ```
 
-### Combine two plots
+#### Combine two plots
 ```{r}
 library(ggpubr)
 
@@ -710,7 +735,17 @@ density_plot
 
 ```
 
-### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
+#### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
+
+```{R}
+library(ggpubr)
+ggarrange(rain_clouds, density_plot, 
+          labels = c("A)", "B)"),
+          ncol = 1, nrow = 2, 
+          font.label = list(size = 15, face = "bold"))
+```
+
+
 
 ```{R}
 library(ggpubr)
@@ -990,6 +1025,21 @@ summary(reg)
 bootresults <- boot(data = long_data,formula = formula, statistic = bootfunc, R = 5000)
  funcoef <- boot.ci(bootresults, index = 1, conf = .95, type = "bca")
 # print the results
+ 
 funcoef
+
+```
+
+### Tables
+
+#### Create a apa-style table ready for word documents
+The following code create an html file that has to be open with MS word
+```{r}
+library(sjPlot)
+
+tab_model(reg, 
+          file = "regression table.html"
+)
+
 
 ```
