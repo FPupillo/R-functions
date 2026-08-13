@@ -1,69 +1,71 @@
--   [R functions](#r-functions)
-    -   [Check if required packages are installed, install them if
-        not](#check-if-required-packages-are-installed-install-them-if-not)
-    -   [Exclude rows based on a set of criteria (or
-        participants)](#exclude-rows-based-on-a-set-of-criteria-or-participants)
-    -   [Count the arguments of a
-        function](#count-the-arguments-of-a-function)
-    -   [Call a function by a character
-        string](#call-a-function-by-a-character-string)
-    -   [Go through a list of items and select the ones that meet some
-        criteria (contains rm in a
-        loop)](#go-through-a-list-of-items-and-select-the-ones-that-meet-some-criteria-contains-rm-in-a-loop)
-    -   [select items in a dataset that start or end with a
-        string](#select-items-in-a-dataset-that-start-or-end-with-a-string)
-    -   [substring before/after a specific
-        character](#substring-beforeafter-a-specific-character)
-    -   [Select elements in a vector that start or end with a
-        letter](#select-elements-in-a-vector-that-start-or-end-with-a-letter)
-    -   [Reshape a dataset](#reshape-a-dataset)
-    -   [Looping](#looping)
-        -   [Append dataframes in a loop](#append-dataframes-in-a-loop)
-        -   [Error Handling](#error-handling)
-        -   [Dplyr](#dplyr)
-            -   [Count number of observations by
-                group](#count-number-of-observations-by-group)
-            -   [Count number of missing cases by
-                group](#count-number-of-missing-cases-by-group)
-            -   [Calculate means with grouping factor with
-                dplyr](#calculate-means-with-grouping-factor-with-dplyr)
-            -   [Add trial number in a long dataset with
-                dplyr](#add-trial-number-in-a-long-dataset-with-dplyr)
-        -   [ggplot](#ggplot)
-            -   [Plot a summary line across the
-                trials](#plot-a-summary-line-across-the-trials)
-            -   [Set default options for multiple
-                plots](#set-default-options-for-multiple-plots)
-            -   [Plot within-particiants error bars plus individual
-                lines by
-                condition](#plot-within-particiants-error-bars-plus-individual-lines-by-condition)
-            -   [Rain-clouds plots](#rain-clouds-plots)
-            -   [Add a line that connects the means in rain-clouds
-                plots](#add-a-line-that-connects-the-means-in-rain-clouds-plots)
-            -   [Combine two plots](#combine-two-plots)
-            -   [Spaghetti plot](#spaghetti-plot)
-            -   [Spaghetti plot with
-                quadratic](#spaghetti-plot-with-quadratic)
-            -   [Density plots](#density-plots)
-            -   [Combine two plots in one (note that the size of the
-                components need to be adjusted prior to
-                arranging)](#combine-two-plots-in-one-note-that-the-size-of-the-components-need-to-be-adjusted-prior-to-arranging)
-        -   [System Administration Tasks](#system-administration-tasks)
-            -   [Creating, deleting, copying files and
-                directories](#creating-deleting-copying-files-and-directories)
-            -   [Get the script’s directory
-                path](#get-the-scripts-directory-path)
-            -   [Select files according to characters that come before a
-                symbol](#select-files-according-to-characters-that-come-before-a-symbol)
-            -   [Select files that meet a
-                criterion](#select-files-that-meet-a-criterion)
-        -   [Stats](#stats)
-            -   [Sumamry SE within with non-normative
-                means](#sumamry-se-within-with-non-normative-means)
-            -   [bootstrapping regression](#bootstrapping-regression)
-        -   [Tables](#tables)
-            -   [Create a apa-style table ready for word
-                documents](#create-a-apa-style-table-ready-for-word-documents)
+- [R functions](#r-functions)
+  - [Check if required packages are installed, install them if
+    not](#check-if-required-packages-are-installed-install-them-if-not)
+  - [Exclude rows based on a set of criteria (or
+    participants)](#exclude-rows-based-on-a-set-of-criteria-or-participants)
+  - [Count the arguments of a
+    function](#count-the-arguments-of-a-function)
+  - [Call a function by a character
+    string](#call-a-function-by-a-character-string)
+  - [Go through a list of items and select the ones that meet some
+    criteria (contains rm in a
+    loop)](#go-through-a-list-of-items-and-select-the-ones-that-meet-some-criteria-contains-rm-in-a-loop)
+  - [select items in a dataset that start or end with a
+    string](#select-items-in-a-dataset-that-start-or-end-with-a-string)
+  - [substring before/after a specific
+    character](#substring-beforeafter-a-specific-character)
+  - [Select elements in a vector that start or end with a
+    letter](#select-elements-in-a-vector-that-start-or-end-with-a-letter)
+  - [Reshape a dataset](#reshape-a-dataset)
+  - [Summarise different variables for a subset of data within
+    participants](#summarise-different-variables-for-a-subset-of-data-within-participants)
+  - [Looping](#looping)
+    - [Append dataframes in a loop](#append-dataframes-in-a-loop)
+    - [Error Handling](#error-handling)
+    - [Dplyr](#dplyr)
+      - [Count number of observations by
+        group](#count-number-of-observations-by-group)
+      - [Count number of missing cases by
+        group](#count-number-of-missing-cases-by-group)
+      - [Calculate means with grouping factor with
+        dplyr](#calculate-means-with-grouping-factor-with-dplyr)
+      - [Add trial number in a long dataset with
+        dplyr](#add-trial-number-in-a-long-dataset-with-dplyr)
+    - [ggplot](#ggplot)
+      - [Plot a summary line across the
+        trials](#plot-a-summary-line-across-the-trials)
+      - [Set default options for multiple
+        plots](#set-default-options-for-multiple-plots)
+      - [use color-blind friendly
+        palette](#use-color-blind-friendly-palette)
+      - [Plot within-particiants error bars plus individual lines by
+        condition](#plot-within-particiants-error-bars-plus-individual-lines-by-condition)
+      - [Rain-clouds plots](#rain-clouds-plots)
+      - [Add a line that connects the means in rain-clouds
+        plots](#add-a-line-that-connects-the-means-in-rain-clouds-plots)
+      - [Combine two plots](#combine-two-plots)
+      - [Spaghetti plot](#spaghetti-plot)
+      - [Spaghetti plot with quadratic](#spaghetti-plot-with-quadratic)
+      - [Density plots](#density-plots)
+      - [Combine two plots in one (note that the size of the components
+        need to be adjusted prior to
+        arranging)](#combine-two-plots-in-one-note-that-the-size-of-the-components-need-to-be-adjusted-prior-to-arranging)
+    - [System Administration Tasks](#system-administration-tasks)
+      - [Creating, deleting, copying files and
+        directories](#creating-deleting-copying-files-and-directories)
+      - [Get the script’s directory
+        path](#get-the-scripts-directory-path)
+      - [Select files according to characters that come before a
+        symbol](#select-files-according-to-characters-that-come-before-a-symbol)
+      - [Select files that meet a
+        criterion](#select-files-that-meet-a-criterion)
+    - [Stats](#stats)
+      - [Sumamry SE within with non-normative
+        means](#sumamry-se-within-with-non-normative-means)
+      - [bootstrapping regression](#bootstrapping-regression)
+    - [Tables](#tables)
+      - [Create a apa-style table ready for word
+        documents](#create-a-apa-style-table-ready-for-word-documents)
 
 # R functions
 
@@ -132,16 +134,16 @@ df
 ```
 
     ##    participants performance
-    ## 1             1   0.4242424
-    ## 2             2   0.6565657
-    ## 3             3   0.9898990
-    ## 4             4   0.1717172
-    ## 5             5   0.6060606
-    ## 6             6   0.2626263
-    ## 7             7   0.4949495
-    ## 8             8   1.0000000
-    ## 9             9   0.8787879
-    ## 10           10   0.4545455
+    ## 1             1   0.4343434
+    ## 2             2   0.5151515
+    ## 3             3   0.8282828
+    ## 4             4   0.2424242
+    ## 5             5   0.9292929
+    ## 6             6   0.3030303
+    ## 7             7   0.1717172
+    ## 8             8   0.8585859
+    ## 9             9   0.5858586
+    ## 10           10   0.3636364
 
 ``` r
 # Participants that we want to exclude
@@ -154,13 +156,13 @@ df
 ```
 
     ##    participants performance
-    ## 2             2   0.6565657
-    ## 4             4   0.1717172
-    ## 6             6   0.2626263
-    ## 7             7   0.4949495
-    ## 8             8   1.0000000
-    ## 9             9   0.8787879
-    ## 10           10   0.4545455
+    ## 2             2   0.5151515
+    ## 4             4   0.2424242
+    ## 6             6   0.3030303
+    ## 7             7   0.1717172
+    ## 8             8   0.8585859
+    ## 9             9   0.5858586
+    ## 10           10   0.3636364
 
 ``` r
 # we could also use dplyr
@@ -403,27 +405,46 @@ print(wide_data)
 ```
 
     ##    participant 1_measurement1 1_measurement2 1_measurement3 2_measurement1
-    ## 1            1     -0.8372743     -1.6290268     0.03751173    -0.89664412
-    ## 2            2      0.4321985      1.5143176    -0.14945125    -1.25507979
-    ## 3            3     -2.2998465      2.1635430     2.18120629     0.25452925
-    ## 4            4      0.9342596     -0.4556033     2.61197458    -1.40712241
-    ## 5            5      0.9306108      1.0058977     0.35906655    -0.18567729
-    ## 6            6     -0.4776346      0.7513016     2.90130428     0.83770863
-    ## 7            7     -1.4178699      0.5654718    -0.70096154     0.06223921
-    ## 8            8     -1.1983135      0.0194446     0.11562431     0.50073866
-    ## 9            9     -1.1871104     -1.3710525     0.06096928    -0.72891083
-    ## 10          10      1.7702372      0.8830788     1.41583372     0.88172481
+    ## 1            1    -0.15164709      1.3479614    -0.46762872      0.6459586
+    ## 2            2    -0.04993400     -1.6124323    -2.87231369      0.2468309
+    ## 3            3    -0.75120486      1.5112395    -0.64313856      0.2083498
+    ## 4            4     1.65941689      0.7993077    -0.88240312     -1.8074616
+    ## 5            5     0.09045168     -1.6232720     0.19670241      0.4950544
+    ## 6            6    -0.49351788      0.5512668    -0.67488421      2.1228422
+    ## 7            7     0.52269601      0.2041162    -0.70258858     -0.4007060
+    ## 8            8     0.38861927      0.9128648    -0.09186009      0.5087638
+    ## 9            9     0.35281577      0.2033021    -1.61871091      1.4744935
+    ## 10          10    -0.20956825     -1.1723100     0.75512390      0.4845933
     ##    2_measurement2 2_measurement3 3_measurement1 3_measurement2 3_measurement3
-    ## 1     -0.81553470    -2.16154708     0.54947426     -1.1658415    0.409419698
-    ## 2     -1.86478134     0.27166707     1.28385625     -1.0355089   -0.603055217
-    ## 3     -0.03558441     1.38721341    -0.89434494     -0.9071990   -0.970776060
-    ## 4      0.72679306    -0.16397194    -1.17673260      0.6189684   -0.604590227
-    ## 5      1.26643551     0.07137707     0.57991461      1.5940390    0.009284788
-    ## 6      0.29972570    -0.51265559    -0.02910793     -1.0780642    2.021739256
-    ## 7      0.17575207     0.83057532    -1.22915906      1.5996837    0.515923015
-    ## 8     -0.39410700     1.31739121     0.57395300     -2.0039255   -1.237007301
-    ## 9      1.68482061    -0.88488527     0.95398130     -0.4266124    0.623007529
-    ## 10    -0.68483307    -0.91948243    -0.51022974      0.4525315    1.438541868
+    ## 1     -1.03277835    -0.07661107     -1.0597060     -0.7709173    0.581692524
+    ## 2     -0.56345380     1.54530648     -1.2465414      0.3786938   -0.004217676
+    ## 3     -0.43128531     0.03889367      1.6252146      1.9298707    0.792783749
+    ## 4      0.74590880     0.85262870     -1.5235021     -0.3546488   -0.866126637
+    ## 5     -0.63097018    -2.42158341     -0.1183989      0.2133759    0.703469552
+    ## 6      0.04177965    -1.56614036      0.6673506      0.2025261   -0.932709644
+    ## 7      0.52147101    -0.73994940     -0.9307672     -0.5756301   -0.163450380
+    ## 8     -1.32586307    -0.31248510      0.9731207     -1.0756366    0.019183691
+    ## 9      0.26525764    -0.36351001      0.6745065      1.0457166    0.726170844
+    ## 10    -0.52867064    -0.97030257      0.7334948     -2.0219389    1.053793358
+
+## Summarise different variables for a subset of data within participants
+
+``` r
+library(dplyr)
+library(tidyr)
+
+
+wide_data_sub<- long_data %>%
+  group_by(participant, time) %>%
+  dplyr::summarise(
+    mean_measurement1 = mean(measurement1, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_wider( # with this we go from long to wide
+    names_from = time, # we are appending the name of time
+    values_from = c(mean_measurement1)
+  )
+```
 
 ## Looping
 
@@ -737,7 +758,7 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
   theme_classic()
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-10-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-11-1.png)
 
 ``` r
     # add annotation
@@ -775,8 +796,11 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
   theme_classic()
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-11-1.png)
-\#### use color-blind friendly palette See
+![](R-functions_files/figure-markdown_github/unnamed-chunk-12-1.png)
+
+#### use color-blind friendly palette
+
+See
 [here](https://conceptviz.app/blog/scientific-color-palette-for-research-papers-and-posters)
 for reference
 
@@ -803,7 +827,7 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
   theme_classic()
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-12-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-13-1.png)
 
 #### Plot within-particiants error bars plus individual lines by condition
 
@@ -852,7 +876,7 @@ ggplot(all_data_et %>%
     ## ℹ Use `summarise(.by = c(participant, age_group, type))` for per-operation
     ##   grouping (`?dplyr::dplyr_by`) instead.
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-13-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-14-1.png)
 
 #### Rain-clouds plots
 
@@ -907,7 +931,7 @@ rain_clouds
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-14-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
 
 #### Add a line that connects the means in rain-clouds plots
 
@@ -919,7 +943,7 @@ rain_clouds_line<-rain_clouds+
 rain_clouds_line
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-15-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
 
 #### Combine two plots
 
@@ -985,7 +1009,7 @@ ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bot
     ## No summary function supplied, defaulting to `mean_se()`
     ## No summary function supplied, defaulting to `mean_se()`
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-16-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
 
 #### Spaghetti plot
 
@@ -1014,7 +1038,7 @@ ggpubr::ggarrange(p1, rain_clouds, ncol = 2, common.legend = TRUE, legend = "bot
     ## Removed 212 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-17-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
 
 #### Spaghetti plot with quadratic
 
@@ -1043,7 +1067,7 @@ ggplot(all_data_et, aes( x=PE, y=conf_resp.keys))+
     ## Warning: Removed 930 rows containing non-finite outside the scale range
     ## (`stat_smooth()`).
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-18-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-19-1.png)
 
 #### Density plots
 
@@ -1071,7 +1095,7 @@ density_plot<-Plot_loc+
 density_plot
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-19-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-20-1.png)
 
 #### Combine two plots in one (note that the size of the components need to be adjusted prior to arranging)
 
@@ -1083,7 +1107,7 @@ ggarrange(rain_clouds, density_plot,
           font.label = list(size = 15, face = "bold"))
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-20-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-21-1.png)
 
 ``` r
 library(ggpubr)
@@ -1093,7 +1117,7 @@ ggarrange(rain_clouds, density_plot,
           font.label = list(size = 15, face = "bold"))
 ```
 
-![](R-functions_files/figure-markdown_github/unnamed-chunk-21-1.png)
+![](R-functions_files/figure-markdown_github/unnamed-chunk-22-1.png)
 
 ### System Administration Tasks
 
@@ -1404,17 +1428,17 @@ summary(reg)
     ## lm(formula = formula, data = long_data)
     ## 
     ## Residuals:
-    ##      Min       1Q   Median       3Q      Max 
-    ## -1.86116 -0.87178  0.07121  0.90759  2.04799 
+    ##     Min      1Q  Median      3Q     Max 
+    ## -1.9944 -0.5276  0.1304  0.4885  1.9492 
     ## 
     ## Coefficients:
     ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept)   -0.1668     0.1854  -0.899    0.376
-    ## measurement2  -0.1257     0.1636  -0.768    0.449
+    ## (Intercept)   0.17285    0.17531   0.986    0.333
+    ## measurement2  0.01892    0.17886   0.106    0.917
     ## 
-    ## Residual standard error: 1.015 on 28 degrees of freedom
-    ## Multiple R-squared:  0.02065,    Adjusted R-squared:  -0.01433 
-    ## F-statistic: 0.5903 on 1 and 28 DF,  p-value: 0.4487
+    ## Residual standard error: 0.9557 on 28 degrees of freedom
+    ## Multiple R-squared:  0.0003995,  Adjusted R-squared:  -0.0353 
+    ## F-statistic: 0.01119 on 1 and 28 DF,  p-value: 0.9165
 
 ``` r
 # now run 5000 bootstrap
@@ -1433,7 +1457,7 @@ funcoef
     ## 
     ## Intervals : 
     ## Level       BCa          
-    ## 95%   (-0.4956,  0.2228 )  
+    ## 95%   (-0.2898,  0.3569 )  
     ## Calculations and Intervals on Original Scale
 
 ### Tables
@@ -1491,13 +1515,13 @@ p
 (Intercept)
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.17
+0.17
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.55 – 0.21
+-0.19 – 0.53
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.376
+0.333
 </td>
 </tr>
 <tr>
@@ -1505,13 +1529,13 @@ p
 measurement2
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.13
+0.02
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.46 – 0.21
+-0.35 – 0.39
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.449
+0.917
 </td>
 </tr>
 <tr>
@@ -1527,7 +1551,7 @@ Observations
 R<sup>2</sup> / R<sup>2</sup> adjusted
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">
-0.021 / -0.014
+0.000 / -0.035
 </td>
 </tr>
 </table>

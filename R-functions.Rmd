@@ -247,6 +247,25 @@ wide_data <- dcast(melted_data, participant ~ time + variable)
 print(wide_data)
 
 ```
+## Summarise different variables for a subset of data within participants
+```{r}
+library(dplyr)
+library(tidyr)
+
+
+wide_data_sub<- long_data %>%
+  group_by(participant, time) %>%
+  dplyr::summarise(
+    mean_measurement1 = mean(measurement1, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_wider( # with this we go from long to wide
+    names_from = time, # we are appending the name of time
+    values_from = c(mean_measurement1)
+  )
+
+```
+
 
 ## Looping
 
@@ -516,6 +535,7 @@ ggplot(dat_summary_fix_pr,aes(x = trial_n, y = fixation_prediction,
   theme_classic()
 
 ```
+
 #### use color-blind friendly palette
 See [here](https://conceptviz.app/blog/scientific-color-palette-for-research-papers-and-posters) for reference
 ```{r warning = F}
