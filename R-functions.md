@@ -66,6 +66,8 @@
     - [Tables](#tables)
       - [Create a apa-style table ready for word
         documents](#create-a-apa-style-table-ready-for-word-documents)
+    - [Troubleshooting](#troubleshooting)
+  - [BRMS and stanheaders](#brms-and-stanheaders)
 
 # R functions
 
@@ -134,16 +136,16 @@ df
 ```
 
     ##    participants performance
-    ## 1             1   0.4343434
-    ## 2             2   0.5151515
-    ## 3             3   0.8282828
-    ## 4             4   0.2424242
-    ## 5             5   0.9292929
-    ## 6             6   0.3030303
-    ## 7             7   0.1717172
-    ## 8             8   0.8585859
-    ## 9             9   0.5858586
-    ## 10           10   0.3636364
+    ## 1             1  0.23232323
+    ## 2             2  0.54545455
+    ## 3             3  0.06060606
+    ## 4             4  0.53535354
+    ## 5             5  0.59595960
+    ## 6             6  0.26262626
+    ## 7             7  0.02020202
+    ## 8             8  0.27272727
+    ## 9             9  0.74747475
+    ## 10           10  0.31313131
 
 ``` r
 # Participants that we want to exclude
@@ -156,13 +158,13 @@ df
 ```
 
     ##    participants performance
-    ## 2             2   0.5151515
-    ## 4             4   0.2424242
-    ## 6             6   0.3030303
-    ## 7             7   0.1717172
-    ## 8             8   0.8585859
-    ## 9             9   0.5858586
-    ## 10           10   0.3636364
+    ## 2             2  0.54545455
+    ## 4             4  0.53535354
+    ## 6             6  0.26262626
+    ## 7             7  0.02020202
+    ## 8             8  0.27272727
+    ## 9             9  0.74747475
+    ## 10           10  0.31313131
 
 ``` r
 # we could also use dplyr
@@ -405,27 +407,27 @@ print(wide_data)
 ```
 
     ##    participant 1_measurement1 1_measurement2 1_measurement3 2_measurement1
-    ## 1            1    -0.15164709      1.3479614    -0.46762872      0.6459586
-    ## 2            2    -0.04993400     -1.6124323    -2.87231369      0.2468309
-    ## 3            3    -0.75120486      1.5112395    -0.64313856      0.2083498
-    ## 4            4     1.65941689      0.7993077    -0.88240312     -1.8074616
-    ## 5            5     0.09045168     -1.6232720     0.19670241      0.4950544
-    ## 6            6    -0.49351788      0.5512668    -0.67488421      2.1228422
-    ## 7            7     0.52269601      0.2041162    -0.70258858     -0.4007060
-    ## 8            8     0.38861927      0.9128648    -0.09186009      0.5087638
-    ## 9            9     0.35281577      0.2033021    -1.61871091      1.4744935
-    ## 10          10    -0.20956825     -1.1723100     0.75512390      0.4845933
+    ## 1            1    -0.11330829     0.63894134    -0.64256304     -0.1211314
+    ## 2            2     1.20127667     1.37907299     1.40342529     -1.2246110
+    ## 3            3     0.18387261     1.15739037     0.68540556     -0.4514844
+    ## 4            4     0.62280844    -1.03953655     0.43966952      2.0052746
+    ## 5            5    -0.10069890    -0.05431347    -1.24592820     -0.5288373
+    ## 6            6     2.50409899    -1.12490276     2.03677684      0.5251879
+    ## 7            7     0.58640007    -0.20621533    -1.21244628     -0.5890619
+    ## 8            8    -1.05409631    -1.09159197     1.29151604      1.0899796
+    ## 9            9     0.01319986     0.63226918    -0.05599266      0.6567199
+    ## 10          10     2.73915509     0.36924098    -0.28718883      0.5858392
     ##    2_measurement2 2_measurement3 3_measurement1 3_measurement2 3_measurement3
-    ## 1     -1.03277835    -0.07661107     -1.0597060     -0.7709173    0.581692524
-    ## 2     -0.56345380     1.54530648     -1.2465414      0.3786938   -0.004217676
-    ## 3     -0.43128531     0.03889367      1.6252146      1.9298707    0.792783749
-    ## 4      0.74590880     0.85262870     -1.5235021     -0.3546488   -0.866126637
-    ## 5     -0.63097018    -2.42158341     -0.1183989      0.2133759    0.703469552
-    ## 6      0.04177965    -1.56614036      0.6673506      0.2025261   -0.932709644
-    ## 7      0.52147101    -0.73994940     -0.9307672     -0.5756301   -0.163450380
-    ## 8     -1.32586307    -0.31248510      0.9731207     -1.0756366    0.019183691
-    ## 9      0.26525764    -0.36351001      0.6745065      1.0457166    0.726170844
-    ## 10    -0.52867064    -0.97030257      0.7334948     -2.0219389    1.053793358
+    ## 1      0.76013739     -1.0439754    -0.30076655      0.4965464     0.22267001
+    ## 2      0.65315594      1.1997570    -0.35938209      0.1235684    -0.40560596
+    ## 3      0.90728690     -0.5710871    -2.28195443     -0.1404361     0.00954497
+    ## 4     -0.23121210      0.6676649     0.17538808     -1.6741638    -2.40839617
+    ## 5      1.46710538     -0.6377735    -0.52218292     -1.0896764     0.65853246
+    ## 6      0.67067390      0.8311381     0.13879612      0.2945977    -1.77211220
+    ## 7      1.37169876      0.2159200    -0.07790711      0.7740998     1.21788689
+    ## 8      1.18758849     -1.6450002    -0.29027723      2.6155710    -0.71758608
+    ## 9     -0.03355697     -1.1206682    -2.03122845     -0.1313797     0.62130457
+    ## 10    -0.04894608      1.2308770    -1.66795045      0.7769409    -1.11039192
 
 ## Summarise different variables for a subset of data within participants
 
@@ -1428,17 +1430,17 @@ summary(reg)
     ## lm(formula = formula, data = long_data)
     ## 
     ## Residuals:
-    ##     Min      1Q  Median      3Q     Max 
-    ## -1.9944 -0.5276  0.1304  0.4885  1.9492 
+    ##      Min       1Q   Median       3Q      Max 
+    ## -2.38350 -0.42697 -0.08559  0.49107  2.70246 
     ## 
     ## Coefficients:
     ##              Estimate Std. Error t value Pr(>|t|)
-    ## (Intercept)   0.17285    0.17531   0.986    0.333
-    ## measurement2  0.01892    0.17886   0.106    0.917
+    ## (Intercept)   0.08368    0.22491   0.372    0.713
+    ## measurement2 -0.12723    0.23294  -0.546    0.589
     ## 
-    ## Residual standard error: 0.9557 on 28 degrees of freedom
-    ## Multiple R-squared:  0.0003995,  Adjusted R-squared:  -0.0353 
-    ## F-statistic: 0.01119 on 1 and 28 DF,  p-value: 0.9165
+    ## Residual standard error: 1.165 on 28 degrees of freedom
+    ## Multiple R-squared:  0.01054,    Adjusted R-squared:  -0.02479 
+    ## F-statistic: 0.2984 on 1 and 28 DF,  p-value: 0.5892
 
 ``` r
 # now run 5000 bootstrap
@@ -1457,7 +1459,7 @@ funcoef
     ## 
     ## Intervals : 
     ## Level       BCa          
-    ## 95%   (-0.2898,  0.3569 )  
+    ## 95%   (-0.6550,  0.2601 )  
     ## Calculations and Intervals on Original Scale
 
 ### Tables
@@ -1515,13 +1517,13 @@ p
 (Intercept)
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.17
+0.08
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.19 – 0.53
+-0.38 – 0.54
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.333
+0.713
 </td>
 </tr>
 <tr>
@@ -1529,13 +1531,13 @@ p
 measurement2
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.02
+-0.13
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
--0.35 – 0.39
+-0.60 – 0.35
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; text-align:center;  ">
-0.917
+0.589
 </td>
 </tr>
 <tr>
@@ -1551,7 +1553,27 @@ Observations
 R<sup>2</sup> / R<sup>2</sup> adjusted
 </td>
 <td style=" padding:0.2cm; text-align:left; vertical-align:top; padding-top:0.1cm; padding-bottom:0.1cm; text-align:left;" colspan="3">
-0.000 / -0.035
+0.011 / -0.025
 </td>
 </tr>
 </table>
+
+### Troubleshooting
+
+## BRMS and stanheaders
+
+Sometimes the brm() models does not work, and return a “sink” error To
+solve this, do the following:
+
+``` r
+remove.packages(c("rstan", "StanHeaders"))
+
+install.packages(
+  "rstan",
+  repos = c("https://stan-dev.r-universe.dev", getOption("repos"))
+)
+install.packages(
+  "StanHeaders",
+  repos = "https://stan-dev.r-universe.dev"
+)
+```

@@ -1063,3 +1063,21 @@ tab_model(reg,
 
 
 ```
+
+### Troubleshooting
+## BRMS and stanheaders
+Sometimes the brm() models does not work, and return a "sink" error
+To solve this, do the following:
+```{r eval=FALSE, include=TRUE}
+remove.packages(c("rstan", "StanHeaders"))
+
+install.packages(
+  "rstan",
+  repos = c("https://stan-dev.r-universe.dev", getOption("repos"))
+)
+install.packages(
+  "StanHeaders",
+  repos = "https://stan-dev.r-universe.dev"
+)
+```
+
